@@ -1,0 +1,36 @@
+{
+  "site": "vocational-lab",
+  "projects": [
+    {"id": "cohort-a", "title": "第一实训批次（教学保留）", "classification": "public",
+      "limit": {"cores": 16, "memory": 16384, "scratch": 32768}, "maxMinutes": 180},
+    {"id": "team-b", "title": "另一班组（临时借用）", "classification": "public",
+      "limit": {"cores": 8, "memory": 8192, "scratch": 16384}, "maxMinutes": 120}
+  ],
+  "hosts": [
+    {"id": "node-1", "classification": "public", "erasable": true,
+      "capacity": {"cores": 4, "memory": 4096, "scratch": 8192},
+      "images": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]},
+    {"id": "node-2", "classification": "public", "erasable": true,
+      "capacity": {"cores": 4, "memory": 4096, "scratch": 8192},
+      "images": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]},
+    {"id": "node-3", "classification": "public", "erasable": true,
+      "capacity": {"cores": 4, "memory": 4096, "scratch": 8192},
+      "images": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]},
+    {"id": "node-4", "classification": "public", "erasable": true,
+      "capacity": {"cores": 4, "memory": 4096, "scratch": 8192},
+      "images": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}
+  ],
+  "people": [
+    {"id": "a-author", "roles": ["author"], "projects": ["cohort-a"], "hosts": []},
+    {"id": "a-review", "roles": ["reviewer"], "projects": ["cohort-a"], "hosts": []},
+    {"id": "a-op", "roles": ["operator"], "projects": ["cohort-a"], "hosts": ["node-1", "node-2", "node-3", "node-4"]},
+    {"id": "a-observer", "roles": ["observer"], "projects": ["cohort-a"], "hosts": ["node-1", "node-2", "node-3", "node-4"]},
+    {"id": "b-author", "roles": ["author"], "projects": ["team-b"], "hosts": []},
+    {"id": "b-review", "roles": ["reviewer"], "projects": ["team-b"], "hosts": []},
+    {"id": "b-op", "roles": ["operator"], "projects": ["team-b"], "hosts": ["node-1", "node-2", "node-3", "node-4"]},
+    {"id": "b-observer", "roles": ["observer"], "projects": ["team-b"], "hosts": ["node-1", "node-2", "node-3", "node-4"]},
+    {"id": "keeper", "roles": ["custodian"], "projects": ["cohort-a", "team-b"], "hosts": ["node-1", "node-2", "node-3", "node-4"]},
+    {"id": "keeper-two", "roles": ["custodian"], "projects": ["cohort-a", "team-b"], "hosts": ["node-1", "node-2", "node-3", "node-4"]},
+    {"id": "auditor", "roles": ["auditor"], "projects": ["cohort-a", "team-b"], "hosts": []}
+  ]
+}

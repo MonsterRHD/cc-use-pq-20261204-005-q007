@@ -1,0 +1,6 @@
+{
+  "kind": "decide-batch",
+  "batch": "batch-propose",
+  "decision": "approve",
+  "note": "批准批次及四项最低保证"
+}

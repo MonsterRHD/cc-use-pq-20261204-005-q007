@@ -1,0 +1,78 @@
+[
+  {
+    "step": "登记名册",
+    "site": "vocational-lab",
+    "head": "86b1552176e6a8bf627d6fe7b8d3a355c03b33884752007a1a57472f45a0647d"
+  },
+  {
+    "step": "提报教学批次",
+    "batch": "batch-propose",
+    "guarantees": 4
+  },
+  {
+    "step": "管理员批准批次",
+    "status": "approve",
+    "guarantees": 4
+  },
+  {
+    "step": "登记两笔借用意向",
+    "counts": {
+      "intent": 2
+    },
+    "intentOnly": [
+      "loan-idle-intent",
+      "loan-late-intent"
+    ]
+  },
+  {
+    "step": "两笔借用均转为有归还承诺",
+    "statuses": {
+      "loan-idle-intent": "committed",
+      "loan-late-intent": "committed"
+    }
+  },
+  {
+    "step": "延迟借用开工",
+    "loan": "loan-late-intent",
+    "at": "2026-12-04T06:00:00.000Z"
+  },
+  {
+    "step": "开课确认",
+    "reclaimed": [
+      "loan-idle-intent"
+    ],
+    "arranged": [
+      "node-1",
+      "node-3",
+      "node-4"
+    ],
+    "reschedule": [
+      {
+        "host": "node-2",
+        "reason": "awaiting_borrower_cleanup",
+        "loans": [
+          "loan-late-intent"
+        ]
+      }
+    ]
+  },
+  {
+    "step": "延迟借用凭证归还",
+    "status": "returned",
+    "loan": "loan-late-intent"
+  },
+  {
+    "step": "归还后核对",
+    "node2Occupants": 0,
+    "loanStatuses": {
+      "loan-idle-intent": "reclaimed",
+      "loan-late-intent": "returned"
+    }
+  },
+  {
+    "step": "完整性核对",
+    "verify": "consistent",
+    "audit": "verified",
+    "through": 10
+  }
+]

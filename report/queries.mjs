@@ -1,4 +1,5 @@
 import { calendar } from '../admission/calendar.mjs';
+import { batchView, loanBoard } from '../admission/batches.mjs';
 import { trace } from './trace.mjs';
 import { cleanupQueue, utilization } from './summary.mjs';
 import { checkCapacity, occupancy } from '../admission/capacity.mjs';
@@ -127,7 +128,8 @@ function preview(state, actor, raw, at) {
 }
 
 const queries = { plan, run, runs, host, observations, case: caseDetail,
-  'input-impact': inputReport, utilization, trace, calendar, "cleanup-queue": cleanupQueue, 'result': resultView, preview };
+  'input-impact': inputReport, utilization, trace, calendar, "cleanup-queue": cleanupQueue, 'result': resultView, preview,
+  batch: batchView, loans: loanBoard };
 
 export function query(state, actor, raw, atText) {
   ensure(state, 'initialize', '资料库尚未登记');

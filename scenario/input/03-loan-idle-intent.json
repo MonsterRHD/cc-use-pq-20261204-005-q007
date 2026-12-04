@@ -1,0 +1,14 @@
+{
+  "kind": "request-loan",
+  "batch": "batch-propose",
+  "project": "team-b",
+  "host": "node-1",
+  "resources": {
+    "cores": 2,
+    "memory": 2048,
+    "scratch": 4096
+  },
+  "start": "2026-12-04T06:00:00.000Z",
+  "end": "2026-12-04T08:00:00.000Z",
+  "note": "借用闲置容量，开课前归还（计划不进场）"
+}

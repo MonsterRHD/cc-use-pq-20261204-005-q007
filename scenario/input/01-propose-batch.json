@@ -1,0 +1,42 @@
+{
+  "kind": "propose-batch",
+  "project": "cohort-a",
+  "title": "十二月同时开课实训批次",
+  "hosts": [
+    {
+      "host": "node-1",
+      "resources": {
+        "cores": 2,
+        "memory": 2048,
+        "scratch": 4096
+      }
+    },
+    {
+      "host": "node-2",
+      "resources": {
+        "cores": 2,
+        "memory": 2048,
+        "scratch": 4096
+      }
+    },
+    {
+      "host": "node-3",
+      "resources": {
+        "cores": 2,
+        "memory": 2048,
+        "scratch": 4096
+      }
+    },
+    {
+      "host": "node-4",
+      "resources": {
+        "cores": 2,
+        "memory": 2048,
+        "scratch": 4096
+      }
+    }
+  ],
+  "start": "2026-12-05T01:00:00.000Z",
+  "end": "2026-12-05T03:00:00.000Z",
+  "note": "为同时开课保留一组可用工作区"
+}

@@ -1,6 +1,10 @@
 import { propose, decide, stopPlan } from '../admission/plans.mjs';
 import { cancelRun, reserve, startRun } from '../admission/runs.mjs';
 import { clearHost, restrictHost } from '../admission/hosts.mjs';
+import {
+  proposeBatch, decideBatch, requestLoan, commitLoan, startLoan,
+  cancelLoan, reclaimLoan, returnLoan, confirmBatch,
+} from '../admission/batches.mjs';
 import { closeRun, cleanup, openCase, resolveCase } from '../observations/cleanup.mjs';
 import { observationFile } from '../observations/intake.mjs';
 import { observe } from '../observations/frames.mjs';
@@ -14,10 +18,15 @@ const flows = {
   reserve: (s, c, raw) => reserve(s, c.request, c.actor, raw, c.now),
   'open-case': (s, c, raw) => openCase(s, c.request, c.actor, raw, c.now),
   'review-result': (s, c, raw) => reviewResult(s, c.request, c.actor, raw, c.now),
+  'propose-batch': (s, c, raw) => proposeBatch(s, c.request, c.actor, raw, c.now),
+  'request-loan': (s, c, raw) => requestLoan(s, c.request, c.actor, raw, c.now),
   ...Object.fromEntries(Object.entries({
     decide, 'stop-plan': stopPlan, start: startRun, cancel: cancelRun, observe, 'observation-file': observationFile, cleanup, close: closeRun,
     'restrict-host': restrictHost, 'clear-host': clearHost, 'resolve-case': resolveCase,
     'stop-input': stopInput, 'release-input': releaseInput, 'withdraw-result': withdrawResult,
+    'decide-batch': decideBatch, 'commit-loan': commitLoan,
+    'start-loan': startLoan, 'cancel-loan': cancelLoan, 'reclaim-loan': reclaimLoan,
+    'return-loan': returnLoan, 'confirm-batch': confirmBatch,
   }).map(([kind, handler]) => [kind, (s, c, raw) => handler(s, c.actor, raw, c.now)])),
 };
 
@@ -30,7 +39,8 @@ export function transition(state, { actor, request, at, input }) {
     ensure(input.kind === 'init', 'initialize', '先经全站审计员登记名册');
     const roster = register(input.roster);
     const initial = { roster, now, plans: {}, runs: {}, cases: {}, frozenHosts: {},
-      clearanceReports: {}, inputStops: {}, restorations: {}, results: {} };
+      clearanceReports: {}, inputStops: {}, restorations: {}, results: {},
+      batches: {}, loans: {}, loanProofs: {} };
     auditor(initial, actor);
     return { state: initial, result: { status: 'initialized', site: roster.site } };
   }
